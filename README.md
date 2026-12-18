@@ -10,9 +10,17 @@
 
 **[Documentation](https://alexandro.net/docs/vanilla/fs-write-stream-atomic/)** | **[npm](https://www.npmjs.com/package/@stackline/fs-write-stream-atomic)** | **[Issues](https://github.com/alexandroit/stackline-fs-write-stream-atomic/issues)** | **[Repository](https://github.com/alexandroit/stackline-fs-write-stream-atomic)**
 
-**Current package version:** `1.0.4`
+**Current package version:** `1.0.5`
 
 ---
+
+## What's new in 1.0.5
+
+Security maintenance release. The published runtime code and public API are unchanged.
+
+- Development and build dependencies moved to fixed releases: `cross-spawn` 7.1.2 (CVE-2026-137197, CVE-2026-137198), `glob` 14.0.9 (CVE-2026-137196), `minimatch` 11.0.18 (CVE-2026-140006).
+- CI and release builds run on the Node.js 24.24.0 security release (Node.js 22 and 26 lanes moved to 22.24.0 and 26.15.1 where tested).
+- `npm audit` of the development install reports 0 vulnerabilities (previously 9).
 
 ## Why this package?
 
@@ -25,7 +33,7 @@ temporary stream has closed successfully.
 
 | Item | Value |
 | --- | --- |
-| Package | `@stackline/fs-write-stream-atomic@1.0.4` |
+| Package | `@stackline/fs-write-stream-atomic@1.0.5` |
 | Node.js runtime | `>=14.15.1` |
 | CommonJS / primary entry | `./index.js` |
 | ES module entry | `./index.mjs` |

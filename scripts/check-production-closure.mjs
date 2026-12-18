@@ -78,7 +78,7 @@ async function verifyConsumer (tarball, alias) {
     : path.join(directory, 'node_modules', 'fs-write-stream-atomic', 'package.json')
   const installed = JSON.parse(await readFile(packagePath, 'utf8'))
   assert.equal(installed.name, '@stackline/fs-write-stream-atomic')
-  assert.equal(installed.version, '1.0.2')
+  assert.equal(installed.version, JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8')).version)
   assert.deepEqual(installed.dependencies, {
     'graceful-fs': 'npm:@stackline/graceful-fs@1.0.0'
   })
@@ -110,7 +110,7 @@ try {
   ], root)
   const details = JSON.parse(pack.stdout.trim())[0]
   assert.equal(details.name, '@stackline/fs-write-stream-atomic')
-  assert.equal(details.version, '1.0.2')
+  assert.equal(details.version, JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8')).version)
   const tarball = path.join(temporary, details.filename)
 
   await verifyConsumer(tarball, false)
